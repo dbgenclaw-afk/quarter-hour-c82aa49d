@@ -1,0 +1,271 @@
+/* Animal cafe. Everything is scoped under .theme-cafe. */
+
+.theme-cafe {
+  --ink: #4a2530;
+  --paper: #ffe3e1;
+  --accent: #1f7a63;
+  --accent-ink: #fff;
+  --panel: #fff;
+  --dial-face: #fffdf6;
+  --dial-ink: #4a2530;
+  --dial-hour: #b4232c;
+  --dial-minute: #1259b8;
+  --dial-rim: #c98b5e;
+  --font-head: Bomb, Atkinson, system-ui, sans-serif;
+  --font-num: Bomb, Atkinson, system-ui, sans-serif;
+  --pic: #f7b7bc;
+  --pic-2: #7fc7b0;
+
+  --cafe-accent-deep: #0f4c3d;
+  --cafe-pink: #f7b7bc;
+  --cafe-pink-deep: #d98f97;
+  --cafe-mint: #cdefe2;
+
+  /* Room the question screen leaves for the art. backdrop.js measures these. */
+  --cafe-roof: min(8.4vw, 12vh);
+  --cafe-floor: 34px;
+  --cafe-char: min(13vw, 17vh);
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (max-aspect-ratio: 1/1) {
+  .theme-cafe { --cafe-roof: 11vw; --cafe-floor: 40px; --cafe-char: 17vw; }
+}
+@media (max-width: 599px) {
+  .theme-cafe { --cafe-roof: 44px; --cafe-floor: 0px; --cafe-char: 78px; }
+}
+
+/* ---- scenes ---- */
+.theme-cafe .cafe {
+  --k: 1;
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* Safe areas are read from this padding; children are placed by hand. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font: 500 max(20px, calc(22px * var(--k)))/1.4 Atkinson, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-cafe .cafe.phone { font-size: 17px; line-height: 1.35; }
+.theme-cafe .cafe *, .theme-cafe .cafe *::before { box-sizing: border-box; }
+.theme-cafe .cafe :is(h1, h2, p, ul) { margin: 0; padding: 0; }
+.theme-cafe .cafe ul { list-style: none; }
+.theme-cafe .cafe-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.theme-cafe .cafe .plush { pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.theme-cafe .cafe .plush-body { transform-box: fill-box; transform-origin: 50% 100%; }
+.theme-cafe .cafe :is(.eye-open, .cafe-heart) { transform-box: fill-box; transform-origin: 50% 50%; }
+.theme-cafe .cafe .food-body { transform-box: view-box; transform-origin: 0 0; }
+.theme-cafe .cafe :is(.eye-shut, .eye-happy) { display: none; }
+.theme-cafe .cafe.dark :is(.eye-open, .eye-happy), .theme-cafe .cafe.happy :is(.eye-open, .eye-shut) { display: none; }
+.theme-cafe .cafe.dark .eye-shut, .theme-cafe .cafe.happy .eye-happy { display: inline; }
+
+.theme-cafe .cafe h1 { font: 400 calc(56px * var(--k))/1.08 var(--font-head); overflow-wrap: anywhere; }
+.theme-cafe .cafe.tall h1 { font-size: calc(62px * var(--k)); }
+.theme-cafe .cafe.phone h1 { font-size: 31px; }
+.theme-cafe .cafe-home:not(.tall, .phone) h1 span { display: block; }
+.theme-cafe .cafe-head { position: absolute; }
+.theme-cafe .cafe-head p { margin-top: calc(6px * var(--k)); text-wrap: pretty; }
+.theme-cafe .cafe button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+.theme-cafe .cafe .cafe-go {
+  min-height: max(60px, calc(78px * var(--k)));
+  margin-top: calc(18px * var(--k));
+  padding: 6px max(24px, calc(36px * var(--k))) 8px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 0 var(--cafe-accent-deep);
+  font: 400 max(25px, calc(32px * var(--k)))/1.05 var(--font-head);
+}
+.theme-cafe .cafe.phone .cafe-go { margin-top: 10px; }
+.theme-cafe .cafe .cafe-go:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--cafe-accent-deep); }
+.theme-cafe .cafe button:focus-visible, .theme-cafe .cafe-scroll:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.theme-cafe .cafe-scroll:focus-visible { outline-offset: -6px; }
+.theme-cafe .cafe.dark button:focus-visible { outline-color: #fff; }
+
+.theme-cafe .cafe-clock { position: absolute; pointer-events: none; font-family: Atkinson, system-ui, sans-serif; }
+
+.theme-cafe .cafe-label {
+  position: absolute;
+  padding: 9px 16px 11px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 0 0 2px #f3cfd2;
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.theme-cafe .cafe-label b { display: block; font: 400 max(25px, calc(29px * var(--k)))/1.15 var(--font-head); }
+.theme-cafe .cafe-label span { display: block; }
+.theme-cafe .cafe-what { font-weight: 700; }
+.theme-cafe .cafe.phone .cafe-label { padding: 6px 10px 8px; font-size: 16px; line-height: 1.22; }
+.theme-cafe .cafe.phone .cafe-label b { font-size: 21px; }
+.theme-cafe .cafe-label.now { box-shadow: 0 0 0 5px var(--accent); }
+
+.theme-cafe .cafe-nav {
+  position: absolute;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 12px;
+}
+.theme-cafe .cafe.tall .cafe-nav { left: 14px; right: 14px; justify-content: center; }
+.theme-cafe .cafe.phone .cafe-nav { bottom: calc(5px + env(safe-area-inset-bottom)); }
+.theme-cafe .cafe .cafe-pill { min-height: 56px; padding: 0 24px; border-radius: 28px; background: #fff; box-shadow: inset 0 0 0 3px var(--cafe-pink); font-weight: 700; font-size: 20px; white-space: nowrap; }
+.theme-cafe .cafe.phone .cafe-pill { font-size: 18px; padding: 0 20px; }
+.theme-cafe .cafe .cafe-pill:active { background: var(--cafe-mint); }
+
+/* ---- lights out ---- */
+.theme-cafe .cafe-night { opacity: 0; transition: opacity 1.2s; }
+.theme-cafe .cafe-fairy { opacity: 0; transition: opacity 1.6s; }
+.theme-cafe .dark .cafe-night { opacity: .66; }
+.theme-cafe .dark .cafe-fairy { opacity: 1; }
+.theme-cafe .cafe-finish .cafe-head :is(h1, p) { transition: color .5s .25s; }
+.theme-cafe .cafe-finish.dark .cafe-head :is(h1, p) { color: #fff; }
+.theme-cafe .cafe-finish.calm :is(.cafe-night, .cafe-fairy, h1, p) { transition-duration: .4s; }
+.theme-cafe .cafe-today ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; margin-top: 4px; }
+.theme-cafe .cafe-today li { position: relative; padding-left: 27px; }
+.theme-cafe .cafe-today li::before { content: ''; position: absolute; left: 4px; top: .28em; width: 7px; height: 13px; border: solid var(--accent); border-width: 0 4px 4px 0; transform: rotate(42deg); }
+.theme-cafe .cafe.phone .cafe-today ul { gap: 2px 10px; }
+
+/* ---- reward ---- */
+.theme-cafe .cafe-reward .cafe-head { text-align: center; }
+.theme-cafe .cafe-heart { opacity: 0; }
+.theme-cafe .happy .cafe-heart { opacity: 1; }
+
+/* ---- the regulars ---- */
+.theme-cafe .cafe-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(var(--roof, 100px) + 24px) calc(max(16px, 42px * var(--k)) + env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) calc(max(16px, 42px * var(--k)) + env(safe-area-inset-left));
+  scroll-padding-top: calc(var(--roof, 100px) + 24px);
+}
+.theme-cafe .cafe-top { display: grid; grid-template-columns: auto 1fr auto; gap: 12px 32px; align-items: center; margin-bottom: 26px; }
+.theme-cafe .cafe-top h1 { white-space: nowrap; }
+.theme-cafe .cafe .cafe-back { margin: 0 0 6px; min-height: 62px; padding-inline: 26px; font-size: max(22px, calc(26px * var(--k))); }
+.theme-cafe .cafe.tall .cafe-top { grid-template-columns: 1fr auto; }
+.theme-cafe .cafe.tall .cafe-top p { grid-row: 2; grid-column: 1 / -1; }
+.theme-cafe .cafe.phone .cafe-top { grid-template-columns: 1fr; gap: 10px; }
+.theme-cafe .cafe.phone .cafe-top p { grid-row: auto; }
+.theme-cafe .cafe.phone .cafe-back { justify-self: start; }
+.theme-cafe .cafe .cafe-section { font: 400 max(26px, calc(36px * var(--k)))/1.1 var(--font-head); margin: 34px 0 16px; }
+.theme-cafe .cafe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.theme-cafe .cafe.phone .cafe-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme-cafe .cafe-card { padding: 12px 12px 16px; border-radius: 26px; background: #fff; text-align: center; font-size: 20px; line-height: 1.28; text-wrap: balance; }
+.theme-cafe .cafe-photo { aspect-ratio: 1; max-height: 240px; width: 100%; border-radius: 18px; overflow: hidden; background: #f3e4e2; }
+.theme-cafe .cafe-photo svg { display: block; width: 100%; height: 100%; }
+.theme-cafe .cafe .cafe-card h2 { margin: 10px 0 4px; font: 400 26px/1.15 var(--font-head); }
+.theme-cafe .cafe .cafe-card p { padding: 0 2px; }
+.theme-cafe .cafe-unmet p, .theme-cafe .cafe-dish p { margin-top: 12px !important; }
+.theme-cafe .cafe.phone .cafe-card { padding: 8px 8px 12px; border-radius: 20px; font-size: 17px; }
+.theme-cafe .cafe.phone .cafe-card h2 { font-size: 22px; }
+
+/* ---- behind the question ---- */
+/* Empty strips that turn the sizes above into pixels for backdrop.js. */
+.theme-cafe .cafe-gauge { position: absolute; width: 0; visibility: hidden; }
+.theme-cafe .cafe-gauge.roof { height: var(--cafe-roof); }
+.theme-cafe .cafe-gauge.floor { height: var(--cafe-floor); }
+.theme-cafe .cafe-guest {
+  position: absolute;
+  top: calc(var(--cafe-roof) + env(safe-area-inset-top) + 14px);
+  right: calc(20px + env(safe-area-inset-right));
+  width: var(--cafe-char);
+  height: var(--cafe-char);
+  overflow: visible;
+  pointer-events: none;
+}
+@media (max-width: 599px) { .theme-cafe .cafe-guest { right: 8px; top: calc(var(--cafe-roof) + env(safe-area-inset-top) + 8px); } }
+
+/* ---- question screen, laid out by app/css/question.css ---- */
+.theme-cafe .q-screen {
+  --q-top: calc(var(--cafe-roof) * 1.11 + 12px);
+  --q-bottom: calc(var(--cafe-floor) + 12px);
+  font-synthesis: none; /* Bomb comes in one weight only */
+}
+.theme-cafe .q-prompt { font-weight: 400; line-height: 1.16; }
+.theme-cafe .q-passage h2 { font-weight: 400; }
+.theme-cafe .q-option {
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: inset 0 0 0 5px var(--cafe-pink), 0 5px 0 var(--cafe-pink-deep);
+}
+.theme-cafe .q-options { padding-bottom: 6px; }
+.theme-cafe .q-options:is([data-shape=big], [data-shape=short]) .q-option { font-weight: 400; border-radius: 30px; }
+.theme-cafe .q-options[data-shape=big] .q-option { min-height: 118px; border-radius: 59px; font-size: 44px; box-shadow: inset 0 0 0 8px var(--cafe-pink), 0 6px 0 var(--cafe-pink-deep); }
+.theme-cafe .q-options .q-option[aria-pressed=true] { background: var(--cafe-mint); color: var(--ink); box-shadow: inset 0 0 0 7px var(--accent), 0 5px 0 var(--cafe-accent-deep); }
+.theme-cafe .q-options .q-option[data-state=answer] { background: var(--cafe-mint); box-shadow: inset 0 0 0 7px var(--accent); }
+/* A pick that was not the answer: still marked as theirs, but plainly not the green one. */
+.theme-cafe .q-options .q-option:disabled[aria-pressed=true]:not([data-state=answer]) { background: #fff; box-shadow: none; outline: 4px dashed #8a5a66; outline-offset: -5px; }
+.theme-cafe .q-tick { color: var(--accent); }
+.theme-cafe .q-options:not([data-shape=long]) .q-tick { right: 14px; top: 14px; }
+.theme-cafe .q-options[data-shape=big] .q-tick { right: 26px; top: 18px; }
+
+.theme-cafe :is(.q-key, .stepper) { border: 0; border-radius: 16px; font-weight: 400; box-shadow: inset 0 0 0 4px var(--cafe-pink); }
+.theme-cafe :is(.q-key, .stepper):not(:disabled):active { background: var(--cafe-mint); box-shadow: inset 0 0 0 4px var(--accent); }
+.theme-cafe .q-digits { border: 5px solid var(--accent); border-radius: 16px; font-weight: 400; line-height: 62px; }
+
+/* Words after an answer sit on a white card, as tall as they need. */
+.theme-cafe .q-feedback:not(:empty) { padding: 12px 18px; border-radius: 14px; background: var(--panel); }
+@media (min-aspect-ratio: 1.0001/1) { .theme-cafe .q-right > .q-feedback { flex: 0 1 auto; } }
+.theme-cafe .q-side { padding: 0; }
+
+.theme-cafe :is(.q-check, .q-next) { border-radius: 18px; padding-bottom: 4px; font-weight: 400; box-shadow: 0 6px 0 var(--cafe-accent-deep); }
+.theme-cafe :is(.q-check, .q-next):active { transform: translateY(5px); box-shadow: 0 1px 0 var(--cafe-accent-deep); }
+.theme-cafe .q-screen :focus-visible:not(h1) { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+/* Keep words and answers clear of the customer in the top right corner. */
+.theme-cafe .q-head { flex: none; padding-right: calc(var(--cafe-char) - 10px); min-height: calc(var(--cafe-char) + 4px); }
+@media (min-aspect-ratio: 1/1) {
+  .theme-cafe .q-screen[data-layout=words] .q-head { padding-right: 0; }
+  .theme-cafe .q-screen[data-layout=words][data-kind=number] .q-right { padding-top: calc(var(--cafe-char) + 12px); }
+  /* With no picture, the explanation has the whole left side to itself. */
+  .theme-cafe .q-screen[data-layout=words][data-kind=choice] { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .theme-cafe .q-screen[data-layout=words][data-kind=choice] .q-right { display: contents; }
+  .theme-cafe .q-screen[data-layout=words][data-kind=choice] .q-left { grid-row: 1; }
+  .theme-cafe .q-screen[data-layout=words][data-kind=choice] .q-right > .q-feedback { grid-column: 1; grid-row: 2 / 4; align-self: start; max-height: 100%; }
+  .theme-cafe .q-screen[data-layout=words][data-kind=choice] .q-options { grid-column: 2; grid-row: 1 / 3; align-self: start; padding-top: calc(var(--cafe-char) + 12px); }
+  .theme-cafe .q-options[data-shape=long] { gap: 10px; }
+  .theme-cafe .q-screen[data-layout=split] .q-options[data-shape=long][data-count="4"] { grid-template-columns: 1fr 1fr; }
+  .theme-cafe .q-options[data-shape=long] .q-option { min-height: 58px; padding-block: 5px; }
+}
+@media (min-width: 600px) {
+  .theme-cafe .q-options[data-shape=big][data-count="4"] { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .theme-cafe .q-options[data-shape=big][data-count="4"] .q-option { padding: 4px; font-size: 32px; }
+}
+/* The awning takes some height, so pictures give a little back. */
+@media (max-aspect-ratio: 1/1) {
+  .theme-cafe .q-screen .q-visual .pic { max-height: 25vh; }
+  .theme-cafe .q-screen .q-dial { height: min(40vh, 88vw); }
+  /* Number questions need room for the whole keypad. */
+  .theme-cafe .q-screen[data-kind=number] .q-visual .pic { max-height: 18vh; }
+  .theme-cafe .q-screen[data-kind=number] .q-scroll { gap: 16px; }
+}
+@media (max-width: 599px) {
+  .theme-cafe .q-screen .q-visual .pic { max-height: 17vh; }
+  .theme-cafe .q-screen[data-kind=number] .q-visual .pic { max-height: 11vh; }
+  .theme-cafe .q-screen[data-kind=number] .q-scroll { gap: 12px; }
+  .theme-cafe .q-screen .q-dial { height: min(34vh, 84vw); }
+  .theme-cafe .q-options[data-shape=big] .q-option { min-height: 84px; border-radius: 42px; font-size: 30px; }
+  .theme-cafe .q-options[data-shape=big] .q-tick { right: 12px; top: 10px; width: 20px; height: 20px; }
+}
+/* A story fills the top of a tall screen, so the customer waits by the buttons. */
+@media (max-aspect-ratio: 1/1) {
+  .theme-cafe .q-screen[data-layout=passage] .q-head { padding-right: 0; min-height: 0; }
+  .theme-cafe .view:has(.q-screen[data-layout=passage]) .cafe-guest { top: auto; bottom: calc(var(--cafe-floor) + env(safe-area-inset-bottom) - 14px); width: 110px; height: 110px; }
+}
+@media (max-width: 599px) {
+  .theme-cafe .view:has(.q-screen[data-layout=passage]) .cafe-guest { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-cafe .cafe-finish :is(.cafe-night, .cafe-fairy, h1, p) { transition-duration: .4s !important; }
+}

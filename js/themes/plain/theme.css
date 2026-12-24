@@ -1,0 +1,18 @@
+.theme-plain { --pic: #1F4FD8; --pic-2: #C2571A; }
+.theme-plain .pl { position: absolute; inset: 0; overflow-y: auto; padding: calc(32px + var(--safe-t)) clamp(20px, 6vw, 72px) calc(32px + var(--safe-b)); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; font-size: 24px; }
+.theme-plain .pl h1 { font: 800 clamp(36px, 5vw, 56px)/1.1 Atkinson, sans-serif; letter-spacing: -.02em; }
+.theme-plain .pl-top { align-self: stretch; display: flex; justify-content: space-between; margin-bottom: auto; }
+.theme-plain .pl-top button { min-height: 56px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 10px; font-weight: 700; font-size: 20px; background: var(--panel); }
+.theme-plain .pl-list { list-style: none; margin: 8px 0; padding: 0; width: min(100%, 760px); }
+.theme-plain .pl-list li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; padding: 14px 0; border-top: 2px solid #CBD3DF; }
+.theme-plain .pl-list b { font-size: 24px; } .theme-plain .pl-list span { grid-column: 1; font-size: 20px; }
+.theme-plain .pl-list em { grid-area: 1 / 2 / 3 / 3; align-self: center; font-style: normal; font-weight: 700; color: #17604F; }
+.theme-plain .pl-go { min-height: 76px; padding: 0 44px; border-radius: 14px; background: var(--accent); color: #fff; font: 800 30px/1 Atkinson, sans-serif; margin-bottom: auto; }
+.theme-plain .pl-finish .pl-list { margin-bottom: auto; }
+.theme-plain .pl-reward { align-items: center; justify-content: center; text-align: center; }
+.theme-plain .pl-reward svg { fill: #17604F; animation: pl-pop .5s ease-out; }
+.theme-plain .pl-reward path { fill: none; stroke: #fff; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.theme-plain .pl-books { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-bottom: auto; }
+.theme-plain .pl-books i { width: 30px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.theme-plain .pl-books i:nth-child(3n) { background: #C2571A; } .theme-plain .pl-books i:nth-child(3n+1) { background: #17604F; }
+@keyframes pl-pop { from { transform: scale(.6); opacity: 0; } }
