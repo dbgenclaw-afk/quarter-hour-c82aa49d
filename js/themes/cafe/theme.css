@@ -257,6 +257,22 @@
   .theme-cafe .q-options[data-shape=big] .q-option { min-height: 84px; border-radius: 42px; font-size: 30px; }
   .theme-cafe .q-options[data-shape=big] .q-tick { right: 12px; top: 10px; width: 20px; height: 20px; }
 }
+/* Beside a story, a smaller question leaves room for the whole hint or explanation. */
+@media (min-aspect-ratio: 1/1) and (max-height: 860px) {
+  .theme-cafe .q-screen[data-layout=passage] .q-right { gap: 10px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-head { min-height: calc(var(--cafe-char) - 18px); }
+  .theme-cafe .q-screen[data-layout=passage] .q-prompt { font-size: 24px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-options[data-shape=long] { gap: 8px; padding-bottom: 5px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-options[data-shape=long] .q-option { min-height: 56px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-feedback { font-size: 20px; line-height: 1.35; }
+  .theme-cafe .q-screen[data-layout=passage] .q-feedback:not(:empty) { padding: 8px 14px; }
+}
+/* On a smaller iPad held sideways, a smaller customer lets the question use the full width. */
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) and (max-height: 815px) {
+  .theme-cafe .view:has(.q-screen[data-layout=passage]) .cafe-guest { width: 84px; height: 84px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-right { gap: 8px; }
+  .theme-cafe .q-screen[data-layout=passage] .q-head { padding-right: 78px; min-height: 86px; }
+}
 /* A story fills the top of a tall screen, so the customer waits by the buttons. */
 @media (max-aspect-ratio: 1/1) {
   .theme-cafe .q-screen[data-layout=passage] .q-head { padding-right: 0; min-height: 0; }

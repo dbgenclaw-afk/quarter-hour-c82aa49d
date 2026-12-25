@@ -5,7 +5,7 @@
 // so nothing ever changes in the middle of an activity.
 
 /* files:start */
-const VERSION = 'f1c491e0dc37';
+const VERSION = '4afccdf18f8c';
 const FILES = [
   'css/base.css',
   'css/parent.css',
